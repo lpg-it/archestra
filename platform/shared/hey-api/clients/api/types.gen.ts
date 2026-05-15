@@ -14622,6 +14622,130 @@ export type GetApiKeyResponses = {
 
 export type GetApiKeyResponse = GetApiKeyResponses[keyof GetApiKeyResponses];
 
+export type GetAuditLogsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Filter by start date (ISO 8601 format)
+         */
+        startDate?: string;
+        /**
+         * Filter by end date (ISO 8601 format)
+         */
+        endDate?: string;
+        /**
+         * Free-text search across actor, action, path, resource, IP address, and user agent
+         */
+        search?: string;
+        limit?: number;
+        offset?: number;
+        sortBy?: 'createdAt' | 'actorUserId' | 'method' | 'resource' | 'statusCode';
+        sortDirection?: 'asc' | 'desc';
+    };
+    url: '/api/audit-logs';
+};
+
+export type GetAuditLogsErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        error: {
+            message: string;
+            type: 'api_validation_error';
+            internal_code?: string;
+        };
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        error: {
+            message: string;
+            type: 'api_authentication_error';
+            internal_code?: string;
+        };
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        error: {
+            message: string;
+            type: 'api_authorization_error';
+            internal_code?: string;
+        };
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        error: {
+            message: string;
+            type: 'api_not_found_error';
+            internal_code?: string;
+        };
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        error: {
+            message: string;
+            type: 'api_conflict_error';
+            internal_code?: string;
+        };
+    };
+    /**
+     * Default Response
+     */
+    500: {
+        error: {
+            message: string;
+            type: 'api_internal_server_error';
+            internal_code?: string;
+        };
+    };
+};
+
+export type GetAuditLogsError = GetAuditLogsErrors[keyof GetAuditLogsErrors];
+
+export type GetAuditLogsResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        data: Array<{
+            id: string;
+            organizationId: string;
+            actorUserId: string | null;
+            routeId: string | null;
+            action: string;
+            method: string;
+            path: string;
+            resource: string | null;
+            resourceId: string | null;
+            ipAddress: string | null;
+            userAgent: string | null;
+            statusCode: number;
+            createdAt: string;
+            actorName: string | null;
+            actorEmail: string | null;
+        }>;
+        pagination: {
+            currentPage: number;
+            limit: number;
+            total: number;
+            totalPages: number;
+            hasNext: boolean;
+            hasPrev: boolean;
+        };
+    };
+};
+
+export type GetAuditLogsResponse = GetAuditLogsResponses[keyof GetAuditLogsResponses];
+
 export type GetDefaultCredentialsStatusData = {
     body?: never;
     path?: never;

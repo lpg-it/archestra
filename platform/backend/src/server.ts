@@ -49,6 +49,7 @@ import {
   renewEmailSubscriptionIfNeeded,
 } from "@/agents/incoming-email";
 import { archestraMcpBranding } from "@/archestra-mcp-server/branding";
+import auditLogPlugin from "@/audit-log";
 import { fastifyAuthPlugin } from "@/auth";
 import { cacheManager } from "@/cache-manager";
 import config, { shouldRunWebServer, shouldRunWorker } from "@/config";
@@ -743,6 +744,7 @@ const startWebServer = async () => {
    * by simply using the request.user and request.organizationId decorators
    */
   fastify.register(fastifyAuthPlugin);
+  fastify.register(auditLogPlugin);
 
   /**
    * Enterprise license middleware to enforce license requirements on certain routes.

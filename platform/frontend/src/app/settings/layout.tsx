@@ -15,6 +15,11 @@ const PAGE_CONFIG: Record<string, { title: string; description: string }> = {
     title: "API Keys",
     description: "Create and manage personal API keys for programmatic access.",
   },
+  "/settings/audit-logs": {
+    title: "Audit Log",
+    description:
+      "Review organization activity, actors, request outcomes, and source details.",
+  },
   "/settings/agents": {
     title: "Agents",
     description:

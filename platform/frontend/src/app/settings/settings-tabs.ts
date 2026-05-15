@@ -24,6 +24,9 @@ export function useSettingsTabs() {
     ...(permissionMap?.["/settings/knowledge"]
       ? [{ label: "Knowledge", href: "/settings/knowledge" }]
       : []),
+    ...(permissionMap?.["/settings/audit-logs"]
+      ? [{ label: "Audit Log", href: "/settings/audit-logs" }]
+      : []),
     ...(permissionMap?.["/settings/users"]
       ? [{ label: "Users", href: "/settings/users" }]
       : []),
